@@ -1,35 +1,49 @@
-# JavaScript Exercise Project
+# REST Countries API Application
 
 ## Overview
-This is a simple web application demonstrating basic JavaScript functionality with three interactive examples:
-1. **OnClick Example**: Button that displays numbers 0-9 when clicked
-2. **Validation Example**: Phone number validation (Polish format - 9 digits)
-3. **Drag & Drop Example**: Visual drag and drop interface
+This is a web application that fetches and displays country information from the REST Countries API (https://restcountries.com). Users can search for countries by their capital city and view detailed information in a formatted table.
 
 ## Project Structure
-- `index.html` - Main HTML structure with three exercise sections
-- `script.js` - JavaScript functions for interactivity
-- `style.css` - Styling for the application
+- `index.html` - Main HTML structure with search form and results table
+- `script.js` - JavaScript functions for API fetching and data display
+- `style.css` - Responsive styling for the application
 
 ## Current State
 - **Status**: Fully functional and running
 - **Server**: Python HTTP server on port 5000
 - **Language**: HTML/CSS/JavaScript (vanilla JavaScript, no frameworks)
+- **API**: REST Countries API v3.1
+
+## Features
+- **Search by Capital**: Enter a capital city name to find country information
+- **Data Display**: Shows Name, Capital, Population, Region, and Subregion in a table
+- **Error Handling**: Displays user-friendly error messages for invalid searches or network issues
+- **Responsive Design**: Mobile-friendly interface that adapts to different screen sizes
+- **Loading Indicators**: Visual feedback during API requests
 
 ## Technical Details
 - No external dependencies required
-- Simple static web application
-- Uses inline event handlers (onclick, oninput)
-- Polish language validation messages
+- Async/await pattern for API calls
+- Proper error handling for 404 and network errors
+- Input validation and sanitization
+- Clean, modern UI with green color scheme
+- Keyboard support (Enter key to search)
 
 ## Recent Changes
-- 2025-11-04: Project successfully imported to Replit environment
-- Web server configured and running on port 5000
+- 2025-11-04: Replaced previous JavaScript exercises with REST Countries API application
+- 2025-11-04: Installed Python 3.11 for HTTP server
+- 2025-11-04: Web server configured and running on port 5000
 
 ## User Preferences
-- Not yet defined
+- Polish language user
 
 ## Project Architecture
 - Static HTML/CSS/JavaScript application
 - Python HTTP server for serving files
 - No build process required
+- REST API integration with https://restcountries.com
+
+## API Usage
+- Endpoint: `https://restcountries.com/v3.1/capital/{capital}`
+- Example: `https://restcountries.com/v3.1/capital/Warsaw`
+- No API key required (free public API)
