@@ -4,12 +4,32 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="stylesheet" href="style.css" />
-    <title>REST Countries API</title>
+    <title>Dane klimatyczne NOAA</title>
   </head>
 
   <body>
-    <div class="container"></div>
-        <h1> Dane klimatyczne NOAA </h1>
+    <div class="container">
+      <h2>NOAA Weather Stations</h2>
+      <table id="stationsTable">
+        <thead>
+          <tr>
+            <th>Station ID</th>
+            <th>Name</th>
+            <th>State</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div>
+        <button id="prevPage">Poprzednia strona</button>
+        <span id="pageInfo">Strona 1</span>
+        <button id="nextPage">Następna strona</button>
+      </div>
+    </div>
+
     <script src="script.js"></script>
   </body>
 </html>

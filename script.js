@@ -1,97 +1,71 @@
-async function searchByCapital() {
-  const capitalInput = document.getElementById("capitalInput");
-  const capital = capitalInput.value.trim();
+const token = "fwaBCZMUUDYvuifOmzqdUNVDEfddOiNl";
+const baseUrl = "https://www.ncdc.noaa.gov/cdo-web/api/v2/stations";
+const proxy = "https://corsproxy.io/?";
+const limit = 25;
 
-  const errorMessage = document.getElementById("errorMessage");
-  const loadingMessage = document.getElementById("loadingMessage");
-  const resultsSection = document.getElementById("resultsSection");
-  const tableBody = document.getElementById("tableBody");
+let offset = 0;
+let currentPage = 1;
+let totalCount = 0;
 
-  errorMessage.style.display = "none";
-  errorMessage.textContent = "";
-  resultsSection.style.display = "none";
-  tableBody.innerHTML = "";
+const tableBody = document.querySelector("#stationsTable tbody");
+const pageInfo = document.getElementById("pageInfo");
+const nextBtn = document.getElementById("nextPage");
+const prevBtn = document.getElementById("prevPage");
 
-  if (!capital) {
-    errorMessage.textContent = "Please enter a capital city name.";
-    errorMessage.style.display = "block";
-    return;
-  }
-
-  loadingMessage.style.display = "block";
+async function loadPage() {
+  const url = `${baseUrl}?limit=${limit}&offset=${offset}`;
+  console.log("Pobieram:", url);
 
   try {
-    const response = await fetch(
-      `https://restcountries.com/v3.1/capital/${encodeURIComponent(capital)}`,
-    );
+    const response = await fetch(proxy + encodeURIComponent(url), {
+      headers: { token },
+    });
 
-    loadingMessage.style.display = "none";
+    if (!response.ok) throw new Error("Błąd HTTP: " + response.status);
 
-    if (!response.ok) {
-      if (response.status === 404) {
-        errorMessage.textContent = `No country found with capital: ${capital}`;
-      } else {
-        errorMessage.textContent = `Error: ${response.status} - ${response.statusText}`;
-      }
-      errorMessage.style.display = "block";
+    const text = await response.text();
+    const data = JSON.parse(text);
+
+    if (!data.results) {
+      tableBody.innerHTML = "<tr><td colspan='5'>Brak danych</td></tr>";
       return;
     }
 
-    const countries = await response.json();
+    totalCount = data.metadata.resultset.count;
 
-    if (!countries || countries.length === 0) {
-      errorMessage.textContent = `No country found with capital: ${capital}`;
-      errorMessage.style.display = "block";
-      return;
-    }
+    tableBody.innerHTML = "";
+    data.results.forEach((station) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${station.id || ""}</td>
+        <td>${station.name || ""}</td>
+        <td>${station.state || ""}</td>
+        <td>${station.latitude || ""}</td>
+        <td>${station.longitude || ""}</td>
+      `;
+      tableBody.appendChild(row);
+    });
 
-    displayCountries(countries);
-  } catch (error) {
-    loadingMessage.style.display = "none";
-    errorMessage.textContent = `Network error: ${error.message}`;
-    errorMessage.style.display = "block";
+    pageInfo.textContent = `Strona ${currentPage} z ${Math.ceil(totalCount / limit)}`;
+    prevBtn.disabled = currentPage === 1;
+    nextBtn.disabled = offset + limit >= totalCount;
+  } catch (err) {
+    console.error("Błąd:", err);
+    tableBody.innerHTML =
+      "<tr><td colspan='5'>Błąd pobierania danych</td></tr>";
   }
 }
 
-function displayCountries(countries) {
-  const tableBody = document.getElementById("tableBody");
-  const resultsSection = document.getElementById("resultsSection");
+nextBtn.addEventListener("click", () => {
+  offset += limit;
+  currentPage++;
+  loadPage();
+});
 
-  tableBody.innerHTML = "";
+prevBtn.addEventListener("click", () => {
+  offset -= limit;
+  currentPage--;
+  loadPage();
+});
 
-  countries.forEach((country) => {
-    const row = document.createElement("tr");
-
-    const name = country.name?.common || "N/A";
-    const capital = country.capital ? country.capital.join(", ") : "N/A";
-    const population = country.population
-      ? country.population.toLocaleString()
-      : "N/A";
-    const region = country.region || "N/A";
-    const subregion = country.subregion || "N/A";
-
-    row.innerHTML = `
-      <td>${name}</td>
-      <td>${capital}</td>
-      <td>${population}</td>
-      <td>${region}</td>
-      <td>${subregion}</td>
-    `;
-
-    tableBody.appendChild(row);
-  });
-
-  resultsSection.style.display = "block";
-}
-async function getNOAA() {
-  const token = "fwaBCZMUUDYvuifOmzqdUNVDEfddOiNl";
-  const response = await fetch(
-    "https://www.ncdc.noaa.gov/cdo-web/webservices/v2",
-    {
-      method: "GET",
-      headers: {
-        token: token,
-      },
-    },
-  ).then r;
-}
+document.addEventListener("DOMContentLoaded", loadPage);
