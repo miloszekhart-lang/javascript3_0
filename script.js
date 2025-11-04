@@ -1,18 +1,18 @@
 const token = "fwaBCZMUUDYvuifOmzqdUNVDEfddOiNl";
-const baseUrl = "https://www.ncdc.noaa.gov/cdo-web/api/v2/stations";
+const baseUrl = "https://www.ncdc.noaa.gov/cdo-web/api/v2/locations";
 const proxy = "https://corsproxy.io/?";
-const limit = 25;
+const limit = 100;
 
 let offset = 0;
 let currentPage = 1;
 let totalCount = 0;
 
-const tableBody = document.querySelector("#stationsTable tbody");
+const tableBody = document.querySelector("#locationsTable tbody");
 const pageInfo = document.getElementById("pageInfo");
 const nextBtn = document.getElementById("nextPage");
 const prevBtn = document.getElementById("prevPage");
 
-async function loadPage() {
+async function loadLocationsPage() {
   const url = `${baseUrl}?limit=${limit}&offset=${offset}`;
   console.log("Pobieram:", url);
 
@@ -27,21 +27,21 @@ async function loadPage() {
     const data = JSON.parse(text);
 
     if (!data.results) {
-      tableBody.innerHTML = "<tr><td colspan='5'>Brak danych</td></tr>";
+      tableBody.innerHTML = "<tr><td colspan='6'>Brak danych</td></tr>";
       return;
     }
 
     totalCount = data.metadata.resultset.count;
 
     tableBody.innerHTML = "";
-    data.results.forEach((station) => {
+    data.results.forEach((location) => {
       const row = document.createElement("tr");
       row.innerHTML = `
-        <td>${station.id || ""}</td>
-        <td>${station.name || ""}</td>
-        <td>${station.state || ""}</td>
-        <td>${station.latitude || ""}</td>
-        <td>${station.longitude || ""}</td>
+        <td>${location.id || ""}</td>
+        <td>${location.name || ""}</td>
+        <td>${location.mindate || ""}</td>
+        <td>${location.maxdate || ""}</td>
+        <td>${location.datacoverage || ""}</td>
       `;
       tableBody.appendChild(row);
     });
@@ -52,20 +52,21 @@ async function loadPage() {
   } catch (err) {
     console.error("Błąd:", err);
     tableBody.innerHTML =
-      "<tr><td colspan='5'>Błąd pobierania danych</td></tr>";
+      "<tr><td colspan='6'>Błąd pobierania danych</td></tr>";
   }
 }
 
+// przyciski
 nextBtn.addEventListener("click", () => {
   offset += limit;
   currentPage++;
-  loadPage();
+  loadLocationsPage();
 });
 
 prevBtn.addEventListener("click", () => {
   offset -= limit;
   currentPage--;
-  loadPage();
+  loadLocationsPage();
 });
 
-document.addEventListener("DOMContentLoaded", loadPage);
+document.addEventListener("DOMContentLoaded", loadLocationsPage);
