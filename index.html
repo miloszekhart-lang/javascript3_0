@@ -5,33 +5,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
   <link rel="stylesheet" href="style.css" />
-  <title>repl.it</title>
+  <title>REST Countries API</title>
 </head>
 
 <body>
-  <div>
-    <div id="ex1" class="ex">
-      <h5>Ex1 - OnClick</h5>
-      <button id="ex1_button" onclick="wypiszLiczby()">Click me</button>
-      <div id="ex1_content"></div>
+  <div class="container">
+    <h1>REST Countries API - Search by Capital</h1>
+    
+    <div class="search-section">
+      <input type="text" id="capitalInput" placeholder="Enter capital city (e.g., Warsaw, Paris, London)" />
+      <button id="searchButton" onclick="searchByCapital()">Search</button>
     </div>
 
-    <div id="ex2" class="ex">
-      <h5>Ex2 - Validation</h5>
-      <input type="text" id="ex2_text" placeholder="phone number" oninput = "validatePhoneNumber()"/>
-      <div id="ex2_content"></div>
-    </div>
+    <div id="errorMessage" class="error-message"></div>
+    <div id="loadingMessage" class="loading-message">Loading...</div>
 
-    <div id="ex3" class="ex">
-      <h5>Ex3 - Drag&Drop</h5>
-      <div>
-        <div id="ex3_one">
-          <div id="ex3_element">Content</div>
-        </div>
-        <div id="ex3_two"></div>
-      </div>
+    <div id="resultsSection" class="results-section">
+      <h2>Results</h2>
+      <table id="resultsTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Capital</th>
+            <th>Population</th>
+            <th>Region</th>
+            <th>Subregion</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+      </table>
     </div>
-    <script src="script.js"></script>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 
 </html>
