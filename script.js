@@ -80,9 +80,7 @@ function displayCountries(countries) {
   
   resultsSection.style.display = 'block';
 }
-
-document.getElementById('capitalInput').addEventListener('keypress', function(event) {
-  if (event.key === 'Enter') {
-    searchByCapital();
-  }
-});
+async function getNOAA(){
+    const response = await fetch('https://www.ncdc.noaa.gov/cdo-web/webservices/v2');
+    const data = await response.json();
+}
